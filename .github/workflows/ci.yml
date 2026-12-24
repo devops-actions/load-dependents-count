@@ -53,6 +53,14 @@ jobs:
           echo "Output file contents:"
           cat test-output.json
 
+      # This repo has more than 999 dependents, so it also covers counts with a thousands separator
+      - name: Verify the dependents count was found
+        run: |
+          if ! jq -e '."devops-actions/action-get-tag" > 0' test-output.json; then
+            echo "::error::No dependents count found for devops-actions/action-get-tag"
+            exit 1
+          fi
+
       - name: Verify action outputs
         run: |
           if [ -z '${{ steps.dependents.outputs.results }}' ]; then
