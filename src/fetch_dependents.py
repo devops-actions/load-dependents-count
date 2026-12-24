@@ -75,7 +75,8 @@ async def fetch_dependents_count(page, org, repo, retries=2):
     try:
         await page.goto(url, wait_until="domcontentloaded", timeout=30000)
 
-        link = page.get_by_role("link", name=re.compile(r"^\d+\s+Repositor"))
+        # GitHub adds thousands separators to the count, e.g. "1,048 Repositories"
+        link = page.get_by_role("link", name=re.compile(r"^\d[\d,]*\s+Repositor"))
         text = await link.first.text_content(timeout=10000)
         match = re.search(r"(\d[\d,]*)", text)
         if match:
