@@ -45,7 +45,8 @@ jobs:
 
       # The action compares the new counts with an existing output file
       - name: Create the output file of an earlier run
-        run: echo '{"devops-actions/action-get-tag": 1}' > test-output.json
+        run: |
+          echo '{"devops-actions/action-get-tag": 1}' > test-output.json
 
       # "invalid-name" has no org, so it always ends up in failed-repos
       - name: Run action with inline repos
