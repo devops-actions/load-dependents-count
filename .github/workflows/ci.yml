@@ -25,6 +25,12 @@ jobs:
       - name: Build Docker image
         run: docker build -t load-dependents-count .
 
+      # Run in the image, so the tests use the same Python version as the action
+      - name: Run unit tests
+        run: >
+          docker run --rm -v "$PWD:/repo:ro" -w /repo --entrypoint python3
+          load-dependents-count -B -m unittest discover -s tests -v
+
   test:
     runs-on: ubuntu-latest
     permissions:
@@ -37,11 +43,16 @@ jobs:
 
       - uses: actions/checkout@v7.0.1
 
+      # The action compares the new counts with an existing output file
+      - name: Create the output file of an earlier run
+        run: echo '{"devops-actions/action-get-tag": 1}' > test-output.json
+
+      # "invalid-name" has no org, so it always ends up in failed-repos
       - name: Run action with inline repos
         uses: ./
         id: dependents
         with:
-          repos: '["devops-actions/action-get-tag"]'
+          repos: '["devops-actions/action-get-tag", "invalid-name"]'
           output-file: test-output.json
 
       - name: Verify output file exists
@@ -68,3 +79,19 @@ jobs:
             exit 1
           fi
           echo "Results: ${{ steps.dependents.outputs.results }}"
+
+      - name: Verify the failed repos and changes outputs
+        env:
+          FAILED: ${{ steps.dependents.outputs.failed-repos }}
+          CHANGES: ${{ steps.dependents.outputs.changes }}
+        run: |
+          echo "Failed repos: $FAILED"
+          echo "Changes: $CHANGES"
+          if ! jq -e '. == ["invalid-name"]' <<< "$FAILED"; then
+            echo "::error::Unexpected failed-repos output"
+            exit 1
+          fi
+          if ! jq -e --argjson changes "$CHANGES" 'map_values(. - 1) == $changes' test-output.json; then
+            echo "::error::The changes output does not match the counts"
+            exit 1
+          fi
