@@ -20,7 +20,7 @@ inputs:
       Either this or repos must be provided.
     required: false
   output-file:
-    description: "Path to write the JSON results file"
+    description: "Path to write the JSON results file. If the file already exists, the new counts are compared with it before it is overwritten"
     required: false
     default: "repo-usage.json"
 
@@ -29,6 +29,10 @@ outputs:
     description: "JSON string with dependent counts, e.g. {\"org/repo\": 123}"
   output-file:
     description: "Path to the generated JSON file"
+  failed-repos:
+    description: "JSON array of repositories without a count because it could not be loaded, e.g. [\"org/repo\"]. Is [] when all counts were loaded"
+  changes:
+    description: "JSON string with the difference per repository compared to the existing output file, e.g. {\"org/repo\": 5}. Only has repositories with a count in both runs"
 
 runs:
   using: "docker"
