@@ -7,7 +7,7 @@ A GitHub Action that scrapes dependent repository counts from GitHub's dependent
 ### Option 1: Inline repo list
 
 ```yaml
-- uses: devops-actions/load-dependents-count@bca32b6ebb167983f11d275f4eb7ad7497b657bc # v1.0.1
+- uses: devops-actions/load-dependents-count@f7219ba03cd4ad63db632c945b212c67c9d64c11 # v1.1.0
   with:
     repos: '["devops-actions/action-get-tag", "devops-actions/actionlint"]'
     output-file: repo-usage.json
@@ -16,7 +16,7 @@ A GitHub Action that scrapes dependent repository counts from GitHub's dependent
 ### Option 2: Scope file (compatible with [openssf-scorecard-monitor](https://github.com/ossf/scorecard-monitor))
 
 ```yaml
-- uses: devops-actions/load-dependents-count@bca32b6ebb167983f11d275f4eb7ad7497b657bc # v1.0.1
+- uses: devops-actions/load-dependents-count@f7219ba03cd4ad63db632c945b212c67c9d64c11 # v1.1.0
   with:
     scope-file: ossf-reporting/scope.json
     output-file: ossf-reporting/repo-usage.json
@@ -26,7 +26,7 @@ A GitHub Action that scrapes dependent repository counts from GitHub's dependent
 
 ```yaml
 steps:
-  - uses: devops-actions/load-dependents-count@bca32b6ebb167983f11d275f4eb7ad7497b657bc # v1.0.1
+  - uses: devops-actions/load-dependents-count@f7219ba03cd4ad63db632c945b212c67c9d64c11 # v1.1.0
     id: dependents
     with:
       repos: '["devops-actions/action-get-tag"]'
@@ -55,7 +55,7 @@ Both `repos` and `scope-file` can be provided simultaneously — results are mer
 | `failed-repos` | JSON array of the repositories without a count, e.g. `["org/repo"]`, or `[]` when all counts were loaded |
 | `changes` | JSON string with the difference per repository since the last run, e.g. `{"org/repo": 5}` |
 
-`failed-repos` and `changes` are not in `v1.0.1`. They will be available in the next release.
+`failed-repos` and `changes` are available from `v1.1.0`.
 
 ## Failed repositories
 
