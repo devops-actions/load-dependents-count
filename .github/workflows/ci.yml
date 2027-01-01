@@ -3,9 +3,9 @@ on:
   push:
     branches: [main]
     paths-ignore: ["**.md"]
+  # No paths-ignore here: the build job is a required check, so a PR that skips it can never merge
   pull_request:
     branches: [main]
-    paths-ignore: ["**.md"]
 
 permissions: read-all
 

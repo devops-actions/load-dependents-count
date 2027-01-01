@@ -7,7 +7,7 @@ A GitHub Action that scrapes dependent repository counts from GitHub's dependent
 ### Option 1: Inline repo list
 
 ```yaml
-- uses: devops-actions/load-dependents-count@bca32b6ebb167983f11d275f4eb7ad7497b657bc # v1.0.1
+- uses: devops-actions/load-dependents-count@f7219ba03cd4ad63db632c945b212c67c9d64c11 # v1.1.0
   with:
     repos: '["devops-actions/action-get-tag", "devops-actions/actionlint"]'
     output-file: repo-usage.json
@@ -16,7 +16,7 @@ A GitHub Action that scrapes dependent repository counts from GitHub's dependent
 ### Option 2: Scope file (compatible with [openssf-scorecard-monitor](https://github.com/ossf/scorecard-monitor))
 
 ```yaml
-- uses: devops-actions/load-dependents-count@bca32b6ebb167983f11d275f4eb7ad7497b657bc # v1.0.1
+- uses: devops-actions/load-dependents-count@f7219ba03cd4ad63db632c945b212c67c9d64c11 # v1.1.0
   with:
     scope-file: ossf-reporting/scope.json
     output-file: ossf-reporting/repo-usage.json
@@ -26,7 +26,7 @@ A GitHub Action that scrapes dependent repository counts from GitHub's dependent
 
 ```yaml
 steps:
-  - uses: devops-actions/load-dependents-count@bca32b6ebb167983f11d275f4eb7ad7497b657bc # v1.0.1
+  - uses: devops-actions/load-dependents-count@f7219ba03cd4ad63db632c945b212c67c9d64c11 # v1.1.0
     id: dependents
     with:
       repos: '["devops-actions/action-get-tag"]'
