@@ -55,7 +55,7 @@ Both `repos` and `scope-file` can be provided simultaneously — results are mer
 | `failed-repos` | JSON array of the repositories without a count, e.g. `["org/repo"]`, or `[]` when all counts were loaded |
 | `changes` | JSON string with the difference per repository since the last run, e.g. `{"org/repo": 5}` |
 
-`failed-repos` and `changes` are not in `v1.0.1`. They will be available in the next release.
+`failed-repos` and `changes` are available from `v1.1.0`.
 
 ## Failed repositories
 
